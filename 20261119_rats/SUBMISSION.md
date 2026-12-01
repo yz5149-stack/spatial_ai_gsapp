@@ -179,11 +179,28 @@ The designer changes these genes, against a budget of 60:
 
 Results from the simulation: one week, two seeds each, the same seeds for every design.
 
-RESULTS_TABLE
+| Environment | Rats left (of ~66) | Times seen | Food eaten | Young | Rats caught / got away | Hit by cars | Cost | Score |
+|---|---|---|---|---|---|---|---|---|
+| A. Today's rules (baseline) | 17 | 31 | 271 | 10.5 | 27 / 100 | 6 | 0 | 37.9 |
+| B. 2022 rules (bags at 4 pm, no bins) | 30 | 34.5 | 335 | 14.5 | 16.5 / 61.5 | 4 | 0 | 54.0 |
+| C. Bags at 10 pm + night collection | 8.5 | 29 | 207 | 6 | 20 / 98.5 | 10.5 | 12 | 27.1 |
+| D. Every building uses a lidded bin | 3 | 21.5 | 69 | 0 | 18 / 76.5 | 6 | 0 | 15.1 |
+| E. Two working bodega cats | 10.5 | 32.5 | 245 | 9.5 | 22 / 81.5 | 6 | 2 | 31.6 |
+| F. Evolved, *fewer rats* (4 epochs × 3) | 7 | 20.5 | 74 | 0 | 9.5 / 41.5 | 5.5 | 24.5 | 18.7 |
+| G. Evolved, *rat paradise* (4 epochs × 3) | 18.5 | 31.5 | 244 | 9.5 | 24 / 72 | 9.5 | 1.5 | 39.1 |
 
-ENV_NOTES
+Score per epoch: F 37.9 → 34.8 → 31.9 → 20.1 → 18.7; G 37.9 → 39.1 → 39.1 → 39.1 → 39.1.
 
-*Visualization for each:* the axonomometric with *Rat paradise*/*Rat trails* on after a week, plus the rats' knowledge map.
+- **A → B, why the 2023 rule mattered.** Moving bags from 4 pm to 8 pm and adding bins for small buildings leaves 17 rats instead of 30 after a week. Rats eat a fifth less and have fewer young. The rats' memory explains it: they learn *when* food appears, and with the later rule it appears after the patrol starts.
+- **C, a trade-off.** Later bags plus night collection cut the rats to 8.5. But deaths on the roadway go up from 6 to 10.5: hungry rats cross more streets looking for food at the hours the traffic is running. A policy that works also moves the risk somewhere else.
+- **D, the cheapest strong change.** Lidded bins everywhere (free, a policy) cut the colony to 3, and no young are born. The rats' map shows them exploring much further and finding little: the knowledge map fills in, but the food landmarks stay empty.
+- **E, a predator as a hindrance.** Cats catch few rats, but rats smell them and keep away, so the foraging routes bend around the bodegas. The effect is smaller than bins.
+- **F, what the evolution found by itself.** Starting from today, it chose night collection, bins for everyone, four extra bins, one light, one sealed tree pit, one see-through shed and one removed shed. It also cut the patrol to **one** inspector: with almost no food on the street, a second inspector adds cost but finds little. Its score drops from 37.9 to 18.7 within the budget.
+- **G, the rat paradise plateaus.** Asked for the worst street, the search finds only a small step (an old plywood shed kept, a bait station the rats learn to avoid) and then stalls at 39.1. Within the designer's genes and budget, today's street is already close to the worst it can be made from this starting point. The rules that matter most (set-out hour, bins) were already decided by the city.
+
+**An honest note:** *r*, the block-level correlation between where simulated rats ran and the real 311 and inspection locations, is about 0 (−0.01 to 0.03) in these runs. So the model reproduces the mechanisms, not yet the real map of complaints. Calibrating it is the obvious next step.
+
+*Visualization for each:* a screenshot of the street after one night with *Rat trails* on, plus the rats' knowledge map, taken with the environment loaded through *What if…?* (A to E) or *Watch the winner* (F, G).
 
 ## Slide 13. Requirements checklist [D3]
 
