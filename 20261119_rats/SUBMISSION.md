@@ -7,7 +7,9 @@ Each slide of the deck is one section of this text. The numbered deliverables fr
 
 ---
 
-**Slides:** https://claude.ai/artifact/Y22CzDdzSAWeXhbykSrMeX (17 slides with screenshots; this file is the text behind them).
+**Slides:** https://claude.ai/artifact/Y22CzDdzSAWeXhbykSrMeX (21 slides with screenshots; this file is the text behind them).
+
+**Framing:** Rat City is the research base, the simulation that meets every requirement of the brief. Rat Run 125 is the game we built on it (slides 17 to 20): it reuses Rat City's grid, place data and agent sensing, and puts the player in the rat's place on the same street.
 
 ## Slide 1. Title
 
@@ -24,7 +26,7 @@ Rats are the most honest users of a street: they go exactly where its design lea
 | **Code** | https://github.com/yz5149-stack/spatial_ai_gsapp/tree/main/20261119_rats |
 | **Instruction-manual video [D4]** | *(link)* |
 | **Demo video [D5]** | *(link)* |
-| Companion game (optional) | Rat Run 125, the same street played as one rat: https://9725lu-alt.github.io/rat-run-125/ |
+| Game built on the research base | Rat Run 125: https://9725lu-alt.github.io/rat-run-125/ (code: https://github.com/9725lu-alt/rat-run-125) |
 
 ## Slide 3. The place, and the data it is built from (secondary function)
 
@@ -200,7 +202,13 @@ Results from the simulation: one week, two seeds each, the same seeds for every 
 
 *Visualization for each:* a screenshot of the street after one night with *Rat trails* on, plus the rats' knowledge map, taken with the environment loaded through *What if…?* (A to E) or *Watch the winner* (F, G).
 
-## Slide 13. Requirements checklist [D3]
+## Slides 17–20. Rat Run 125, the game built on the research base
+
+- **Carried over from Rat City:** the same grid and data (Rat City's `city.js` and place file, reused as is); the burrow on soil where the real rat reports cluster; the inspector's flashlight cone with line of sight, lamplight as a hindrance and walls as an affordance; smell, trash by the hour, cars.
+- **New in the game:** the player is the rat. Goal: stash a quota before 5 am; performance: points and stars. Streets as built: lanes, one-way rules, divided Broadway, crosswalks and a two-phase signal at every intersection. Cars queue, stop at red and yield on the walk signal; in testing, 0 hits on the walk signal and 15 of 15 when stepping in front of moving traffic. Nights as levels with perks, a garbage truck and a bodega cat.
+- **Release:** an interface designed with the Hallmark skill (every screen a flyer on a plywood wall), settings, English and 中文, touch controls, an itch.io build.
+
+## Slide 21. Requirements checklist [D3]
 
 | Requirement | Where it is |
 |---|---|
@@ -217,4 +225,5 @@ Results from the simulation: one week, two seeds each, the same seeds for every 
 | Obstacles, hindrances, affordances | Slide 8 |
 | Primary: generate multiple environments | Slide 9: What if…?, two options side by side, evolution over epochs |
 | Secondary: real data, 3D + time | Slide 3 |
-| Deliverables 1–6 | Slides 2, 2, 4–9 + 13, 10, 11, 12 |
+| Built on the research base | Rat Run 125, slides 17–20 |
+| Deliverables 1–6 | Slides 2, 2, 4–10 + 21, 11, 12, 13–16 |
