@@ -8,7 +8,7 @@ import { newSim, stepSim, hourOf, dayOf, minuteOfDay, RAT_MODES, INSPECTOR_MODES
 import { makeDesign, cloneDesign } from '../sim/design.js?v=13';
 import { makePlan, drawMind, makeRatMap } from '../render/plan.js?v=13';
 import { bagIcon } from '../render/icons.js?v=13';
-import { makeDesigner } from './designer.js?v=15';
+import { makeDesigner } from './designer.js?v=17';
 
 const $ = (id) => document.getElementById(id);
 const DATA_URL = new URL('../../data/manhattanville.json', import.meta.url).href;

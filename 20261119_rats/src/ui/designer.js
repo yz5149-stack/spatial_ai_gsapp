@@ -145,7 +145,7 @@ export function makeDesigner({ state, city, dataUrl, restart, $, onChange = () =
         evaluate: (d) => pool.run(d, { seeds: [1, 2], season: state.season }),
         onEpoch: (rec, best) => {
           hist.push(rec); drawEvolution($('ev-chart'), hist, goal);
-          $('ev-best').innerHTML = `<b>Generation ${rec.epoch} of 6</b>: best so far leaves <b>${fmt(best.m.rats)} rats</b> (seen ${fmt(best.m.sightings)} times).<br>${describeDesign(city, best.design)}`;
+          $('ev-best').innerHTML = `<b>Generation ${rec.epoch} of 6</b>: best so far scores <b>${fmt(best.m.score, 1)}</b> (started at ${fmt(hist[0].best.score, 1)}): ${fmt(best.m.rats)} rats left, seen ${fmt(best.m.sightings)} times.<br>${describeDesign(city, best.design)}`;
         },
       });
       evBest = res.best; $('ev-play').disabled = false;
@@ -160,14 +160,14 @@ export function makeDesigner({ state, city, dataUrl, restart, $, onChange = () =
     const g = cv.getContext('2d'); g.scale(dpr, dpr);
     const w = cv.clientWidth; const h = cv.clientHeight;
     g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
-    const pts = hist.flatMap((r) => (r.designs ?? [{ m: r.best }]).map((x) => [r.epoch, x.m.rats]));
-    const bestLine = hist.map((r) => [r.epoch, r.best.rats]);
+    const pts = hist.flatMap((r) => (r.designs ?? [{ m: r.best }]).map((x) => [r.epoch, x.m.score]));
+    const bestLine = hist.map((r) => [r.epoch, r.best.score]);
     const lo = 0; const hi = Math.max(...pts.map((p) => p[1]), 1) * 1.1;
     const X = (e) => 46 + (e / 6) * (w - 66); const Y = (v) => h - 28 - ((v - lo) / (hi - lo)) * (h - 50);
     g.strokeStyle = '#ebe9e3'; g.fillStyle = '#737880'; g.font = '11px Inter, system-ui';
     for (let k = 0; k <= 4; k++) { const v = (hi * k) / 4; g.beginPath(); g.moveTo(46, Y(v)); g.lineTo(w - 16, Y(v)); g.stroke(); g.fillText(v.toFixed(0), 10, Y(v) + 4); }
     for (let e = 0; e <= 6; e++) g.fillText(e ? `gen ${e}` : 'start', X(e) - 12, h - 8);
-    g.fillText(`rats left after a week (${goal === 'paradise' ? 'more is "better" for the rats' : 'fewer is better'})`, 50, 14);
+    g.fillText(`score = rats + ½ × times seen + food ÷ 50 (${goal === 'paradise' ? 'higher is "better" for the rats' : 'lower is better'})`, 50, 14);
     for (const [e, v] of pts) { g.fillStyle = 'rgba(179,74,53,0.35)'; g.beginPath(); g.arc(X(e), Y(v), 4, 0, Math.PI * 2); g.fill(); }
     g.strokeStyle = '#b34a35'; g.lineWidth = 2.5; g.beginPath(); bestLine.forEach(([e, v], k) => (k ? g.lineTo(X(e), Y(v)) : g.moveTo(X(e), Y(v)))); g.stroke();
   }
