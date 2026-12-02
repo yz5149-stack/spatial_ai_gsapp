@@ -202,7 +202,7 @@ function agentCard(sim, a) {
     facts.push(['WALKED', `${(a.stats.walkedM / 1000).toFixed(1)} km`]);
   }
   facts.push(['WHERE', loc.street]);
-  facts.push(['LON, LAT', `${loc.lonlat[0]}, ${loc.lonlat[1]} · ${loc.elevation} m`]);
+  facts.push(['LON, LAT', `${loc.lonlat[0]}, ${loc.lonlat[1]} · ${Number(loc.elevation).toFixed(1)} m elevation`]);
   facts.push(['GRID', `${loc.metres.east} m E, ${loc.metres.south} m S of the corner`]);
   $('a-facts').innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   drawMind($('mind'), sim, a);
